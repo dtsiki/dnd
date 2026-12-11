@@ -33,7 +33,7 @@ git clone https://github.com/dtsiki/dnd.git
 2. Navigate to the project directory:
 
 ```bash
-cd your-repo-name
+cd dnd
 ```
 
 3. Install dependencies:
