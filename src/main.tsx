@@ -3,11 +3,13 @@ import ReactDOM from "react-dom/client";
 import { ConfigProvider } from "antd";
 import App from "./App.tsx";
 
-import "./index.css";
+import { GlobalStyles } from "./styles/GlobalStyles.tsx";
+import { theme } from "./styles/theme.ts";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ConfigProvider>
+    <ConfigProvider theme={theme}>
+      <GlobalStyles />
       <App />
     </ConfigProvider>
   </StrictMode>

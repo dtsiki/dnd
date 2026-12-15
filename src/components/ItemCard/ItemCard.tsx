@@ -1,25 +1,13 @@
-import { CardContent, StyledCard } from "./ItemCard.styles";
+import { GridFileIcon } from "../FileIcon/FileIcon";
+import { CardContent, StyledCard, CardTitle } from "./ItemCard.styles";
 import type { IItemCardProps } from "./ItemCard.types";
-import { getIcon } from "./ItemCard.utils";
 
 export const ItemCard = ({ item, onClick }: IItemCardProps) => {
   return (
-    <StyledCard
-      size="small"
-      onClick={() => onClick?.(item)} // <-- Передаем весь item
-    >
+    <StyledCard size="small" onClick={() => onClick?.(item)}>
       <CardContent>
-        {getIcon(item)}
-        <span
-          style={{
-            fontWeight: 500,
-            textAlign: "center",
-            wordBreak: "break-word",
-            fontSize: "13px",
-          }}
-        >
-          {item.getName()}
-        </span>
+        <GridFileIcon item={item} />
+        <CardTitle>{item.getFullName()}</CardTitle>
       </CardContent>
     </StyledCard>
   );

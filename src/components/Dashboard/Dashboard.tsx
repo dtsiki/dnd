@@ -1,25 +1,25 @@
+import { Layout, Typography, Alert, Empty, Breadcrumb } from "antd";
 import {
-  Layout,
-  Typography,
-  Spin,
-  Alert,
-  Empty,
-  Breadcrumb,
-  Button,
-  Modal,
-} from "antd";
-import { FileTextOutlined } from "@ant-design/icons";
-import { StyledSider, StyledContent } from "./Dashboard.styles";
+  StyledSider,
+  StyledContent,
+  WindowWrapper,
+  WindowContainer,
+  StyledHeader,
+  StyledFoldersNav,
+  StyledBackButton,
+} from "./Dashboard.styles";
 import { useFetch } from "../../hooks/useFetch";
 import { fetchMockTreeData } from "../../api/mockApi";
 import { FileModel } from "../../models/FileModel";
 import { SidebarTree } from "../SidebarTree/SidebarTree";
 import { ItemGrid } from "../ItemGrid/ItemGrid";
 import { useFileSystemNavigation } from "../../hooks/useFileSystemNavigation";
-import { useState } from "react";
-import { findItemById } from "../../utils/treeUtils";
+import { colors } from "../../styles/colors";
+import { Footer } from "../Footer/Footer";
+import { FilePreview } from "../FilePreview/FilePreview";
+import { Loader } from "../ui/Loader/Loader";
+import { EmptyPlaceholderIcon } from "./EmptyPlaceholderIcon";
 
-const { Header } = Layout;
 const { Title } = Typography;
 
 export const Dashboard = () => {
@@ -42,94 +42,73 @@ export const Dashboard = () => {
   } = useFileSystemNavigation(treeItems);
 
   return (
-    <Layout style={{ height: "100vh" }}>
-      <Header
-        style={{
-          background: "#fff",
-          padding: "0 24px",
-          display: "flex",
-          alignItems: "center",
-          borderBottom: "1px solid #f0f0f0",
-        }}
-      >
-        <Title level={4} style={{ margin: 0 }}>
-          <code>@dnd-kit</code> Drag-and-Drop UI Demo
-        </Title>
-      </Header>
-
-      <Layout>
-        <StyledSider width={300}>
-          {isLoading && (
-            <Spin style={{ margin: "40px auto", display: "block" }} />
-          )}
-          {error && (
-            <Alert title="Ошибка" description={error.message} type="error" />
-          )}
-          {!isLoading && !error && treeItems && (
-            <SidebarTree items={treeItems} onSelect={handleItemClick} />
-          )}
-        </StyledSider>
-
-        <StyledContent>
-          <div
+    <WindowWrapper>
+      <WindowContainer>
+        <StyledHeader>
+          <Title
+            level={4}
             style={{
-              marginBottom: "24px",
-              display: "flex",
-              alignItems: "center",
-              gap: "16px",
+              margin: 0,
+              color: colors.violet.default,
+              fontSize: "18px",
             }}
           >
-            <Breadcrumb
-              items={[
-                { title: "Рабочий стол" },
-                ...(selectedItem ? [{ title: currentFolderName }] : []),
-              ]}
-            />
-            {selectedItemId && (
-              <Button size="small" onClick={resetSelection}>
-                В корень
-              </Button>
+            [Drag-and-Drop Demo]
+          </Title>
+        </StyledHeader>
+        <Layout>
+          <StyledSider width={300}>
+            {isLoading && <Loader />}
+            {error && (
+              <Alert title="Error" description={error.message} type="error" />
             )}
-          </div>
+            {!isLoading && !error && treeItems && (
+              <SidebarTree items={treeItems} onSelect={handleItemClick} />
+            )}
+          </StyledSider>
+          <StyledContent>
+            <StyledFoldersNav>
+              <Breadcrumb
+                items={[
+                  { title: "Disc D:" },
+                  ...(selectedItem ? [{ title: currentFolderName }] : []),
+                ]}
+              />
+              {selectedItemId && (
+                <StyledBackButton size="small" onClick={resetSelection}>
+                  Back
+                </StyledBackButton>
+              )}
+            </StyledFoldersNav>
 
-          {isLoading && (
-            <Spin style={{ margin: "40px auto", display: "block" }} />
-          )}
+            {isLoading && <Loader />}
 
-          {!isLoading && displayedItems.length === 0 && (
-            <Empty
-              description={
-                selectedItem?.getType() === "file"
-                  ? "Это файл, а не папка"
-                  : "Папка пуста"
-              }
-            />
-          )}
+            {!isLoading && displayedItems.length === 0 && (
+              <Empty
+                image={<EmptyPlaceholderIcon />}
+                styles={{
+                  image: { height: 64 },
+                  root: { margin: 40 },
+                  description: {
+                    fontSize: "14px",
+                    color: colors.grey.dark,
+                  },
+                }}
+                description="The folder is empty."
+              />
+            )}
 
-          {!isLoading && displayedItems.length > 0 && (
-            <ItemGrid
-              items={displayedItems}
-              onItemClick={handleGridItemClick}
-            />
-          )}
-        </StyledContent>
-      </Layout>
-      <Modal
-        title="Просмотр файла"
-        open={!!selectedFile}
-        onCancel={clearSelectedFile}
-        footer={null}
-      >
-        {selectedFile && (
-          <div style={{ textAlign: "center", padding: "24px 0" }}>
-            <FileTextOutlined style={{ fontSize: "64px", color: "#1890ff" }} />
-            <h3 style={{ marginTop: "16px" }}>{selectedFile.getName()}</h3>
-            <p style={{ color: "#8c8c8c", fontSize: "12px" }}>
-              Здесь мог бы быть просмотрщик файлов, но это просто демо-заглушка.
-            </p>
-          </div>
-        )}
-      </Modal>
-    </Layout>
+            {!isLoading && displayedItems.length > 0 && (
+              <ItemGrid
+                items={displayedItems}
+                onItemClick={handleGridItemClick}
+              />
+            )}
+          </StyledContent>
+        </Layout>
+        <Footer />
+      </WindowContainer>
+      <FilePreview file={selectedFile} onClose={clearSelectedFile} />
+    </WindowWrapper>
   );
 };

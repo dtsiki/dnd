@@ -28,4 +28,12 @@ export class FileModel {
 
     return this.rawData.children.map((child) => new FileModel(child));
   }
+
+  public getFullName(): string {
+    if (this.rawData.type === "file" && this.rawData.extension) {
+      return `${this.rawData.name}.${this.rawData.extension}`;
+    }
+
+    return this.rawData.name;
+  }
 }
