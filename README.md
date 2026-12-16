@@ -2,6 +2,8 @@
 
 A React-based file manager demo inspired by desktop OS. The project is designed to demonstrate architecture, separation of concerns and advanced state management in a TypeScript environment.
 
+![Drag-and-Drop Demo](./docs/screenshot.png)
+
 **Live Demo:** [https://dtsiki.github.io/dnd](https://dtsiki.github.io/dnd/)
 
 **Context:** This project is a simplified and open-source recreation of the frontend architecture I developed for a real-world enterprise application. The original product used GraphQL и MobX, but this demo isolates those patterns and rebuilds them using standard React hooks and mock data to showcase my architectural approach without exposing any proprietary code.
