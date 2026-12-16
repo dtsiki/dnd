@@ -30,10 +30,12 @@ export const WindowContainer = styled.div`
 `;
 
 export const StyledSider = styled(Sider)`
+  width: 300px;
   background-color: ${colors.white.default} !important;
   border-right: 1px solid #f0f0f0;
   padding: 20px;
   overflow-y: scroll;
+  overflow-x: hidden;
 `;
 
 export const StyledContent = styled(Content)`

@@ -8,7 +8,7 @@ export const EmptyPlaceholderIcon = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <g clip-path="url(#clip0_1128_23462)">
+    <g clipPath="url(#clip0_1128_23462)">
       <path d="M32 29.72H30.47V31.24H32V29.72Z" fill={colors.grey.default} />
       <path
         d="M28.95 26.67H27.42V28.19H28.95V26.67Z"

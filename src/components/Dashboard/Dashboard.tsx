@@ -19,6 +19,7 @@ import { Footer } from "../Footer/Footer";
 import { FilePreview } from "../FilePreview/FilePreview";
 import { Loader } from "../ui/Loader/Loader";
 import { EmptyPlaceholderIcon } from "./EmptyPlaceholderIcon";
+import { DnDContainer } from "../DnD/DnDContainer/DnDContainer";
 
 const { Title } = Typography;
 
@@ -39,6 +40,7 @@ export const Dashboard = () => {
     handleGridItemClick,
     resetSelection,
     clearSelectedFile,
+    moveItem,
   } = useFileSystemNavigation(treeItems);
 
   return (
@@ -56,56 +58,58 @@ export const Dashboard = () => {
             [Drag-and-Drop Demo]
           </Title>
         </StyledHeader>
-        <Layout>
-          <StyledSider width={300}>
-            {isLoading && <Loader />}
-            {error && (
-              <Alert title="Error" description={error.message} type="error" />
-            )}
-            {!isLoading && !error && treeItems && (
-              <SidebarTree items={treeItems} onSelect={handleItemClick} />
-            )}
-          </StyledSider>
-          <StyledContent>
-            <StyledFoldersNav>
-              <Breadcrumb
-                items={[
-                  { title: "Disc D:" },
-                  ...(selectedItem ? [{ title: currentFolderName }] : []),
-                ]}
-              />
-              {selectedItemId && (
-                <StyledBackButton size="small" onClick={resetSelection}>
-                  Back
-                </StyledBackButton>
+        <DnDContainer onMove={moveItem}>
+          <Layout>
+            <StyledSider width={300}>
+              {isLoading && <Loader />}
+              {error && (
+                <Alert title="Error" description={error.message} type="error" />
               )}
-            </StyledFoldersNav>
+              {!isLoading && !error && treeItems && (
+                <SidebarTree items={treeItems} onSelect={handleItemClick} />
+              )}
+            </StyledSider>
+            <StyledContent>
+              <StyledFoldersNav>
+                <Breadcrumb
+                  items={[
+                    { title: "Disc D:" },
+                    ...(selectedItem ? [{ title: currentFolderName }] : []),
+                  ]}
+                />
+                {selectedItemId && (
+                  <StyledBackButton size="small" onClick={resetSelection}>
+                    Back
+                  </StyledBackButton>
+                )}
+              </StyledFoldersNav>
 
-            {isLoading && <Loader />}
+              {isLoading && <Loader />}
 
-            {!isLoading && displayedItems.length === 0 && (
-              <Empty
-                image={<EmptyPlaceholderIcon />}
-                styles={{
-                  image: { height: 64 },
-                  root: { margin: 40 },
-                  description: {
-                    fontSize: "14px",
-                    color: colors.grey.dark,
-                  },
-                }}
-                description="The folder is empty."
-              />
-            )}
+              {!isLoading && displayedItems.length === 0 && (
+                <Empty
+                  image={<EmptyPlaceholderIcon />}
+                  styles={{
+                    image: { height: 64 },
+                    root: { margin: 40 },
+                    description: {
+                      fontSize: "14px",
+                      color: colors.grey.dark,
+                    },
+                  }}
+                  description="The folder is empty."
+                />
+              )}
 
-            {!isLoading && displayedItems.length > 0 && (
-              <ItemGrid
-                items={displayedItems}
-                onItemClick={handleGridItemClick}
-              />
-            )}
-          </StyledContent>
-        </Layout>
+              {!isLoading && displayedItems.length > 0 && (
+                <ItemGrid
+                  items={displayedItems}
+                  onItemClick={handleGridItemClick}
+                />
+              )}
+            </StyledContent>
+          </Layout>
+        </DnDContainer>
         <Footer />
       </WindowContainer>
       <FilePreview file={selectedFile} onClose={clearSelectedFile} />

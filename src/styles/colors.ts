@@ -16,6 +16,7 @@ export const colors = {
     light: "rgb(181, 142, 218)",
     darker: "rgb(129, 41, 211)",
     dark: "rgb(113, 25, 196)",
+    ghost: "rgba(181, 142, 218, 0.5)",
   },
   grey: {
     default: "rgb(221, 221, 221)",
@@ -27,6 +28,7 @@ export const colors = {
     default: "rgb(255, 192, 0)",
     light: "rgb(255, 214, 91)",
     lighter: "rgba(255, 214, 91, 0.5)",
-    darker: "rgb(226, 170, 0)",
+    dark: "rgb(226, 170, 0)",
+    darker: "rgba(255, 192, 0, 0.8)",
   },
 } as const;

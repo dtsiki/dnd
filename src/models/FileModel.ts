@@ -36,4 +36,11 @@ export class FileModel {
 
     return this.rawData.name;
   }
+
+  public withChildren(children: FileModel[]): FileModel {
+    return new FileModel({
+      ...this.rawData,
+      children: children.map((c) => c.rawData),
+    });
+  }
 }

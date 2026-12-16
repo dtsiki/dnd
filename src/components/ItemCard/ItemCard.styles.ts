@@ -4,7 +4,6 @@ import { getBorder3x2 } from "../../styles/borders";
 import { colors } from "../../styles/colors";
 
 export const StyledCard = styled(Card)`
-  cursor: pointer;
   background-color: ${colors.white.default};
   transition: all 0.1s ease;
   border: 0;
